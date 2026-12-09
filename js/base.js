@@ -424,7 +424,9 @@ var MONOGRAMME = '<svg class="monogramme" viewBox="470 90 1040 700" aria-hidden=
 if (MARQUE.monogramme) MONOGRAMME = MARQUE.monogramme;
 // Nom écrit dans une police propre à la marque (ex. MonEmpire en Didot italique) au lieu des capitales espacées.
 if (MARQUE.police) { document.documentElement.style.setProperty('--marque', MARQUE.police); document.documentElement.style.setProperty('--marque-style', MARQUE.policeStyle || 'normal'); document.documentElement.classList.add('marque-ecrite'); }
-if (MARQUE.sousAccroche) document.documentElement.classList.add('sous-accroche');   // sous-titre = phrase d'accroche du client (ex. Yass Immobilier)
+if (MARQUE.sousAccroche) document.documentElement.classList.add('sous-accroche');
+// Logo complet du client (nom et accroche dessinés sur le logo) à la place du nom écrit : entrée, barre latérale, À propos, documents.
+function logoComplet(cls) { return MARQUE.logoComplet ? '<img class="logo-complet' + (cls ? ' ' + cls : '') + '" src="' + esc(MARQUE.logoComplet) + '" alt="' + esc(MARQUE.nom) + '">' : ''; }   // sous-titre = phrase d'accroche du client (ex. Yass Immobilier)
 // Surtitres des rubriques : noms des pôles propres à chaque client (Loft Eleven : « Luxury Residences »…), sinon intitulés génériques.
 var SURTITRE = (function (s) { return { biens: s.biens || 'Résidences et patrimoine', reservations: s.reservations || 'Résidences', conciergerie: s.conciergerie || 'Conciergerie', projets: s.projets || 'Projets et rénovation', accueil: s.accueil || 'Vue d’ensemble' }; })(MARQUE.surtitres || {});
 var PALETTES = {

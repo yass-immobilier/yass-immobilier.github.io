@@ -703,7 +703,7 @@ function imprimer(html) {
   setTimeout(function () { window.print(); setTimeout(function () { document.body.classList.remove('mode-impression'); }, 400); }, 60);
 }
 function enteteDoc(soc, titre, numero) {
-  return '<div class="entete-rap"><div class="marque">' + MONOGRAMME + '<div><div class="marque-nom">' + esc(MARQUE.capitales) + '</div><div class="marque-sous">' + esc(soc ? soc.nom : MARQUE.sous) + '</div></div></div><div style="text-align:right"><div class="surtitre">' + esc(titre) + '</div><div style="font-family:var(--serif);font-size:24px">' + esc(numero || '') + '</div></div></div>'
+  return '<div class="entete-rap"><div class="marque">' + (MARQUE.logoComplet ? '<div>' + logoComplet('doc') + (soc && soc.nom !== MARQUE.nom ? '<div class="marque-sous">' + esc(soc.nom) + '</div>' : '') + '</div>' : MONOGRAMME + '<div><div class="marque-nom">' + esc(MARQUE.capitales) + '</div><div class="marque-sous">' + esc(soc ? soc.nom : MARQUE.sous) + '</div></div>') + '</div><div style="text-align:right"><div class="surtitre">' + esc(titre) + '</div><div style="font-family:var(--serif);font-size:24px">' + esc(numero || '') + '</div></div></div>'
     + (API.demo ? '<p class="texte-3" style="font-size:12px;margin-top:12px"><b>Démonstration · document fictif sans valeur.</b></p>' : '');
 }
 function imprimerFacture(id) {

@@ -36,7 +36,7 @@ var App = {
     App.pret = false;
     document.getElementById('app').innerHTML = '';
     var p = document.createElement('section'); p.className = 'porte'; p.setAttribute('aria-label', 'Entrée');
-    var demo = API.demo, h = '<div class="halo"></div><div class="porte-contenu">' + MONOGRAMME + '<h1>' + esc(MARQUE.capitales) + '</h1><div class="sous">' + esc(MARQUE.sous) + '</div><div class="filet"></div>';
+    var demo = API.demo, h = '<div class="halo"></div><div class="porte-contenu">' + (MARQUE.logoComplet ? logoComplet() + '<h1 class="lecteur">' + esc(MARQUE.nom) + '</h1>' : MONOGRAMME + '<h1>' + esc(MARQUE.capitales) + '</h1><div class="sous">' + esc(MARQUE.sous) + '</div>') + '<div class="filet"></div>';
     if (demo) {
       h += '<p class="phrase">Le bureau de direction du groupe. Vos sociétés, vos résidences et vos équipes, réunies dans la paume de votre main.</p>'
         + '<div class="porte-actions"><button class="bt grand principal-bt bt-entrer" data-entrer="son">Entrer avec la signature sonore</button><button class="lien" data-entrer="silence">Entrer en silence</button></div>'
@@ -143,7 +143,7 @@ var App = {
     var sections = propre() ? [['', items]] : [['Pilotage', items.filter(function (x) { return ['accueil', 'biens', 'agenda', 'finance', 'rapports'].indexOf(x[0]) >= 0; })], ['Métiers', items.filter(function (x) { return ['conciergerie', 'projets', 'contacts'].indexOf(x[0]) >= 0; })], ['Administration', items.filter(function (x) { return ['acces', 'journal', 'reglages'].indexOf(x[0]) >= 0; })]];
     var basItems = propre() ? items : [items[0]].concat(items.filter(function (x) { return x[0] === 'biens'; }), items.filter(function (x) { return x[0] === 'agenda'; }), items.filter(function (x) { return x[0] === 'rapports'; }), [['plus', 'plus', 'Plus']]);
     var sonOn = S.prefs.sons || S.prefs.ambiance;
-    var h = '<div class="coquille' + (S.prefs.barre === 'mini' ? ' mini' : '') + '"><aside class="barre" aria-label="Navigation principale"><a class="marque" href="#/accueil">' + MONOGRAMME + '<div class="marque-texte"><div class="marque-nom">' + esc(MARQUE.capitales) + '</div><div class="marque-sous">' + esc(MARQUE.sous) + '</div></div></a>'
+    var h = '<div class="coquille' + (S.prefs.barre === 'mini' ? ' mini' : '') + '"><aside class="barre" aria-label="Navigation principale"><a class="marque' + (MARQUE.logoComplet ? ' avec-complet' : '') + '" href="#/accueil">' + MONOGRAMME + '<div class="marque-texte">' + (MARQUE.logoComplet ? logoComplet() : '<div class="marque-nom">' + esc(MARQUE.capitales) + '</div><div class="marque-sous">' + esc(MARQUE.sous) + '</div>') + '</div></a>'
       + sections.filter(function (s) { return s[1].length; }).map(function (s) { return (s[0] ? '<div class="nav-titre">' + s[0] + '</div>' : '') + '<nav class="nav">' + s[1].map(lien).join('') + '</nav>'; }).join('')
       + '<div class="barre-pied"><button data-act="sonRapide">' + ic(sonOn ? 'son' : 'muet') + '<span class="texte">' + (sonOn ? 'Son activé' : 'Son désactivé') + '</span></button><button data-act="barre" class="masque-tablette">' + ic('panneau') + '<span class="texte">Réduire le menu</span></button></div></aside>'
       + '<div class="principal"><header class="haut"><a class="marque marque-mobile" href="#/accueil" aria-label="Accueil">' + MONOGRAMME.replace('class="monogramme"', 'class="monogramme" style="height:26px"') + '</a>'
