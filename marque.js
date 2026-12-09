@@ -2,8 +2,8 @@
 window.MARQUE = {
  "nom": "Yass Immobilier",
  "capitales": "YASS IMMOBILIER",
- "sous": "Bureau de direction",
- "complet": "Yass Immobilier · Bureau de direction",
+ "sous": "Faites-nous confiance, vous serez satisfaits.",
+ "complet": "Yass Immobilier · Faites-nous confiance, vous serez satisfaits.",
  "groupe": "Yass Immobilier",
  "sigle": "YI",
  "ville": "Abidjan",
@@ -17,5 +17,6 @@ window.MARQUE = {
  "monogramme": "<img class=\"monogramme\" src=\"logo/client.png\" alt=\"\" style=\"aspect-ratio:891/950\">",
  "palette": "nuit",
  "theme": "clair",
- "police": "Didot, \"Bodoni 72\", Georgia, serif"
+ "police": "Didot, \"Bodoni 72\", Georgia, serif",
+ "sousAccroche": true
 };

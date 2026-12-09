@@ -2,8 +2,8 @@
    Les données ne transitent jamais par ce cache : les appels au service Apps Script partent directement au réseau.
    - la page (index.html) : réseau d'abord, mais au plus 3 secondes ; sinon la copie gardée (ouverture rapide même en réseau faible) ;
    - les autres fichiers portent leur version dans l'adresse (?v=…) : la copie gardée sert tout de suite, sans attendre le réseau. */
-var VERSION = 'le-3249399e';
-var FICHIERS = ['./', 'index.html', 'style.css?v=3249399e', 'marque.js?v=3249399e', 'config.js?v=3249399e', 'moteur.js?v=3249399e', 'sons.js?v=3249399e', 'js/base.js?v=3249399e', 'js/ecrans.js?v=3249399e', 'js/actions.js?v=3249399e', 'js/demarrage.js?v=3249399e', 'manifest.webmanifest', 'icones/icone-192.png', 'icones/favicon.png'];
+var VERSION = 'le-17e4786f';
+var FICHIERS = ['./', 'index.html', 'style.css?v=17e4786f', 'marque.js?v=17e4786f', 'config.js?v=17e4786f', 'moteur.js?v=17e4786f', 'sons.js?v=17e4786f', 'js/base.js?v=17e4786f', 'js/ecrans.js?v=17e4786f', 'js/actions.js?v=17e4786f', 'js/demarrage.js?v=17e4786f', 'manifest.webmanifest', 'icones/icone-192.png', 'icones/favicon.png'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(VERSION).then(function (c) { return Promise.all(FICHIERS.map(function (f) { return c.add(f).catch(function () { }); })); }).then(function () { return self.skipWaiting(); }));
 });
