@@ -424,6 +424,7 @@ var MONOGRAMME = '<svg class="monogramme" viewBox="470 90 1040 700" aria-hidden=
 if (MARQUE.monogramme) MONOGRAMME = MARQUE.monogramme;
 // Nom écrit dans une police propre à la marque (ex. MonEmpire en Didot italique) au lieu des capitales espacées.
 if (MARQUE.police) { document.documentElement.style.setProperty('--marque', MARQUE.police); document.documentElement.style.setProperty('--marque-style', MARQUE.policeStyle || 'normal'); document.documentElement.classList.add('marque-ecrite'); }
+if (MARQUE.sousAccroche) document.documentElement.classList.add('sous-accroche');   // sous-titre = phrase d'accroche du client (ex. Yass Immobilier)
 // Surtitres des rubriques : noms des pôles propres à chaque client (Loft Eleven : « Luxury Residences »…), sinon intitulés génériques.
 var SURTITRE = (function (s) { return { biens: s.biens || 'Résidences et patrimoine', reservations: s.reservations || 'Résidences', conciergerie: s.conciergerie || 'Conciergerie', projets: s.projets || 'Projets et rénovation', accueil: s.accueil || 'Vue d’ensemble' }; })(MARQUE.surtitres || {});
 var PALETTES = {
