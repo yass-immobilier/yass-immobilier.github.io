@@ -17,6 +17,7 @@ window.MARQUE = {
  "monogramme": "<img class=\"monogramme\" src=\"logo/client.png\" alt=\"\" style=\"aspect-ratio:891/950\">",
  "palette": "nuit",
  "theme": "clair",
+ "logoComplet": "logo/complet.png",
  "police": "Didot, \"Bodoni 72\", Georgia, serif",
  "sousAccroche": true
 };
